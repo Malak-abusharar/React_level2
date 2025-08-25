@@ -1,14 +1,13 @@
 import React from 'react';
 import Header from '../comp/Header'
-
 import Footer from '../comp/Footer'
+import MainContent from '../comp/MainContent'
+
 const Html = () => {
   return (
     <div>
 <Header/>
-  <main>
-  html page
-  </main>
+  <MainContent NamePage="HTML" designer="malak"/>
 <Footer/>
     </div>
   );

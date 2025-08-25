@@ -1,13 +1,13 @@
 import React from 'react';
 import Header from '../comp/Header'
 import Footer from '../comp/Footer'
+import MainContent from '../comp/MainContent'
+
 const Javascript = () => {
   return (
     <div>
     <Header/>
-  <main>
-    java script page
-  </main>
+<MainContent NamePage="JAVA SCRIPT" designer="malak"/>
 <Footer/>
     </div>
   );
