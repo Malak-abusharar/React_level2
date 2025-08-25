@@ -1,10 +1,10 @@
 import React from 'react';
 import { Link, NavLink } from "react-router";
-
+import './Header.css'
 const Header = () => {
   return (
     <div>
-        <header className="hide-when-mobile">
+        <header className="hide-when-mobile malak">
     <h1><Link to="/">React Course</Link></h1>
     <ul className="flex">
       <li className="main-list">
@@ -12,7 +12,7 @@ const Header = () => {
           {" "}
           HTML{" "}
         </NavLink>
-        {/* <ul className="sub-ul">
+        <ul className="sub-ul">
           <li>
             <a href="www">Full Course</a>
           </li>
@@ -22,14 +22,14 @@ const Header = () => {
           <li>
             <a href="www">learn in 1h</a>
           </li>
-        </ul> */}
+        </ul>
       </li>
       <li className="main-list">
         <NavLink className="main-link" to="/css">
           {" "}
           CSS{" "}
         </NavLink>
-        {/* <ul className="sub-ul">
+        <ul className="sub-ul">
           <li>
             <a href="www">Full Course</a>
           </li>
@@ -50,18 +50,18 @@ const Header = () => {
               </li>
             </ul>
           </li>
-        </ul> */}
+        </ul>
       </li>
       <li className="main-list">
         <NavLink className="main-link" to="/javascript">
           {" "}
           JavaScript{" "}
         </NavLink>
-        {/* <ul className="sub-ul sub-of-js">
+        <ul className="sub-ul sub-of-js">
           <li>
             <a href="www">coming soon🔥</a>
           </li>
-        </ul> */}
+        </ul>
       </li>
     </ul>
   </header>

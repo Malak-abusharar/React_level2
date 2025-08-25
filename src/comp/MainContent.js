@@ -1,5 +1,5 @@
 import React from 'react';
-
+import './MainContent.css'
 const MainContent = ({NamePage, designer}) => {
   return (
     <div>
