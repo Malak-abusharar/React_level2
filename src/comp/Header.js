@@ -11,44 +11,42 @@ const Header = () => {
         <ul className="flex">
           <li className="main-list">
             <NavLink className="main-link" to="/html">
-              {" "}
-              HTML{" "}
+           HTML
             </NavLink>
             <ul className="sub-ul">
               <li>
-                <a href="www">Full Course</a>
+                <NavLink to="/html">Full Course</NavLink>
               </li>
               <li>
-                <a href="www">Crash Course</a>
+                <NavLink to="/html">Crash Course</NavLink>
               </li>
               <li>
-                <a href="www">learn in 1h</a>
+                <NavLink to="/html">learn in 1h</NavLink>
               </li>
             </ul>
           </li>
           <li className="main-list">
             <NavLink className="main-link" to="/css">
-              {" "}
-              CSS{" "}
+              CSS
             </NavLink>
             <ul className="sub-ul">
               <li>
-                <a href="www">Full Course</a>
+                <NavLink to="/css">Full Course</NavLink>
               </li>
               <li>
-                <a href="www">CSS Examples</a>
+                <NavLink to="/css">CSS Examples</NavLink>
               </li>
               <li className="mini-projects">
-                <a href="www">mini projects&nbsp; + </a>
+                <NavLink to="/css">mini projects&nbsp; + </NavLink>
                 <ul className="sub-sub-ul">
                   <li>
-                    <a href="www">project 1</a>
+                    <NavLink to="/css">project 1</NavLink>
                   </li>
                   <li>
-                    <a href="www">project 2</a>
+                    <NavLink to="/css">project 2</NavLink>
                   </li>
                   <li>
-                    <a href="www">project 3</a>
+                    <NavLink to="/css">project 3</NavLink>
                   </li>
                 </ul>
               </li>
@@ -56,12 +54,11 @@ const Header = () => {
           </li>
           <li className="main-list">
             <NavLink className="main-link" to="/javascript">
-              {" "}
-              JavaScript{" "}
+              JavaScript
             </NavLink>
             <ul className="sub-ul sub-of-js">
               <li>
-                <a href="www">coming soon🔥</a>
+                <NavLink to="/javascript">coming soon🔥</NavLink>
               </li>
             </ul>
           </li>
@@ -76,32 +73,32 @@ const Header = () => {
         <div className="show-on-click">
           <div className="main-div">
             <label htmlFor="html">
-              HTML <i className="fas fa-plus" />{" "}
+              HTML <i className="fas fa-plus" />
             </label>
             <input id="html" type="checkbox" />
             <ul className="sub-div">
               <li>
-                <a href="www">Full Course</a>
+                <NavLink to="/html">Full Course</NavLink>
               </li>
               <li>
-                <a href="www">Crash Course</a>
+                <NavLink to="/html">Crash Course</NavLink>
               </li>
               <li>
-                <a href="www">learn in 1h</a>
+                <NavLink to="/html">learn in 1h</NavLink>
               </li>
             </ul>
           </div>
           <div className="main-div">
             <label htmlFor="css">
-              CSS <i className="fas fa-plus" />{" "}
+              CSS <i className="fas fa-plus" />
             </label>
             <input id="css" type="checkbox" />
             <ul className="sub-div">
               <li>
-                <a href="www">Full Course</a>
+                <NavLink to="/css">Full Course</NavLink>
               </li>
               <li>
-                <a href="www">CSS Examples</a>
+                <NavLink to="/css">CSS Examples</NavLink>
               </li>
               <li>
                 <label className="mini-projects" htmlFor="mini">
@@ -110,13 +107,13 @@ const Header = () => {
                 <input id="mini" type="checkbox" />
                 <ul className="sub-sub-div">
                   <li>
-                    <a href="www">project 1</a>
+                    <NavLink to="/css">project 1</NavLink>
                   </li>
                   <li>
-                    <a href="www">project 2</a>
+                    <NavLink to="/css">project 2</NavLink>
                   </li>
                   <li>
-                    <a href="www">project 3</a>
+                    <NavLink to="/css">project 3</NavLink>
                   </li>
                 </ul>
               </li>
@@ -124,12 +121,12 @@ const Header = () => {
           </div>
           <div className="main-div">
             <label htmlFor="js">
-              JavaScript <i className="fas fa-plus" />{" "}
+              JavaScript <i className="fas fa-plus" />
             </label>
             <input id="js" type="checkbox" />
             <ul className="sub-div">
               <li>
-                <a href="www">coming soon🔥</a>
+                <NavLink to="/javascript">coming soon🔥</NavLink>
               </li>
             </ul>
           </div>

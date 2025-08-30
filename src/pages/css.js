@@ -10,7 +10,6 @@ const Css = () => {
         <title>css page</title>
         <meta name="description" content="csssssss"/>
       </Helmet>
-      <p>css page</p>
   <Header/>
   <MainContent NamePage="CSS" designer="malak"/>
 <Footer/>
