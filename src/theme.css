@@ -1,0 +1,21 @@
+.App{
+/* border: 3px soild blue; */
+height: 100vh;
+width: 100vw;
+display: flex;
+flex-direction: column;
+justify-content: center;
+align-items: center;
+}
+.App.dark{
+  background-color: #242424;;
+  color:white
+}
+.App.pink{
+  background-color: rgb(130, 1, 70);
+  color:white
+}
+.App.gray{
+  background-color: #203f4f;
+  color:white
+}
