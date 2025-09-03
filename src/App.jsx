@@ -1,20 +1,32 @@
 import "./App.css";
 import "./theme.css";
-import { useState } from "react";
+import { useReducer } from 'react';
+// import { useState } from "react";
+
+const initialScore = {feild:"front end", year:3,
+   count:0, theme:"ligth"}
+
+const reducer = (state, action) => {
+  switch (action.type) {
+    case "CHANGE_FEILD":
+          return { ...state, feild: action.newValue };
+
+    default:
+      return state;
+  }
+};
 function App() {
-  const [field, setField] = useState("front end");
-  const [year, setYear] = useState("3");
-  const [count, setCount] = useState(0);
-  const [color, setColor] = useState(" ");
+const [allData, dispatch] = useReducer(reducer, initialScore);
 
   return (
-    <div className={`App ${color}`}>
+    <div className={`App`}>
 
       <button style={{marginBottom: 60}} 
-        onClick={() => setColor(color==""? "dark" : "")}>Toggle Theme</button>
+        // onClick={() => setColor(color==""? "dark" : "")}
+        >Toggle Theme</button>
 
 
-<input type="checkbox" id="toggle_checkbox" onChange={() => setColor(color==""? "dark" : "")}/>
+<input type="checkbox" id="toggle_checkbox"/>
   <label htmlFor="toggle_checkbox">
     <div id="star">
       <div className="star" id="star-1">
@@ -32,41 +44,41 @@ function App() {
         <button
           className="ligth"
           style={{ marginRight: 26 }}
-          onClick={() => setColor(" ")}
+          // onClick={() => setColor(" ")}
         >
           Ligth
         </button>
         <button
           className="dark"
           style={{ marginRight: 26 }}
-          onClick={() => setColor("dark")}
+          // onClick={() => setColor("dark")}
         >
           Dark
         </button>
         <button
           className="gray"
           style={{ marginRight: 26 }}
-          onClick={() => setColor("gray")}
+          // onClick={() => setColor("gray")}
         >
           Gray
         </button>
         <button
           className="pink"
           style={{ marginRight: 26 }}
-          onClick={() => setColor("pink")}
+          // onClick={() => setColor("pink")}
         >
           Pink
         </button>
       </div>
-      <h2>My field is {field}</h2>
-      <button onClick={() => setField("back end")}>change field</button>
+      <h2>My field is {allData.feild}</h2>
+      <button onClick={() => dispatch({ type: "CHANGE_FEILD", newValue: "back end" })}>change field</button>
       <br />
       <br />
-      <h2>My exprience year is {year}</h2>
-      <button onClick={() => setYear("5")}>change year</button>
+      <h2>My exprience year is </h2>
+      {/* <button onClick={() => setYear("5")}>change year</button> */}
       <br />
       <br />
-      <button onClick={() => setCount(count + 10)}>counter is {count}</button>
+      {/* <button onClick={() => setCount(count + 10)}>counter is {count}</button> */}
     </div>
   );
 }
