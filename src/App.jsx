@@ -1,48 +1,36 @@
+import { Link } from "react-router-dom";
 import "./App.css";
 import "./theme.css";
-import { useReducer } from "react&quot;;
+import Page2 from "./Page2";
+import { useContext } from "react";
+import DataContext from "./context/DataContext";
 
-const initialScore = { feild: "front end", year: 3, count: 0, theme: "ligth" };
-
-const reducer = (state, action) => {
-  switch (action.type) {
-    case "CHANGE_FEILD":
-      return { ...state, feild: action.newValue };
-    case "CHANGE_YEAR":
-      return { ...state, year: action.newValue };
-    case "CHANGE_COUNT":
-      return { ...state, count: action.newValue };
-    case "CHANGE_THEME":
-      return { ...state, theme: action.newValue };
-    default:
-      return state;
-  }
-};
 function App() {
-  const [allData, dispatch] = useReducer(reducer, initialScore);
+  const { feild, changeField } = useContext(DataContext);
 
   return (
-    <div className={`App ${allData.theme}`}>
+    <div className={`App`}>
+      <Link to="/Page2">Go to Page 2</Link>
+      <br /> <br />
       <button
         style={{ marginBottom: 60 }}
         onClick={() => {
-          dispatch({
-            type: "CHANGE_THEME",
-            newValue: allData.theme == "ligth" ? "dark" : "ligth",
-          });
+          // dispatch({
+          //   type: "CHANGE_THEME",
+          //   newValue: allData.theme == "ligth" ? "dark" : "ligth",
+          // });
         }}
       >
         Toggle Theme
       </button>
-
       <input
         type="checkbox"
         id="toggle_checkbox"
         onChange={() => {
-          dispatch({
-            type: "CHANGE_THEME",
-            newValue: allData.theme == "ligth" ? "dark" : "ligth",
-          });
+          // dispatch({
+          //   type: "CHANGE_THEME",
+          //   newValue: allData.theme == "ligth" ? "dark" : "ligth",
+          // });
         }}
       />
       <label htmlFor="toggle_checkbox">
@@ -56,70 +44,53 @@ function App() {
         </div>
         <div id="moon" />
       </label>
-
       <div className="th">
-        <button
-          className="ligth"
-          style={{ marginRight: 26 }}
-          onClick={() => {
-            dispatch({ type: "CHANGE_THEME", newValue: "ligth" });
-          }}
-        >
-          {" "}
-          Ligth{" "}
+        <button className="ligth" style={{ marginRight: 26 }}>
+          Ligth
         </button>
         <button
           className="dark"
           style={{ marginRight: 26 }}
           onClick={() => {
-            dispatch({ type: "CHANGE_THEME", newValue: "dark" });
+            // dispatch({ type: "CHANGE_THEME", newValue: "dark" });
           }}
         >
-          {" "}
           Dark
         </button>
         <button
           className="gray"
           style={{ marginRight: 26 }}
           onClick={() => {
-            dispatch({ type: "CHANGE_THEME", newValue: "gray" });
+            // dispatch({ type: "CHANGE_THEME", newValue: "gray" });
           }}
         >
-          {" "}
-          Gray{" "}
+          Gray
         </button>
         <button
           className="pink"
           style={{ marginRight: 26 }}
           onClick={() => {
-            dispatch({ type: "CHANGE_THEME", newValue: "pink" });
+            // dispatch({ type: "CHANGE_THEME", newValue: "pink" });
           }}
         >
-          {" "}
           Pink
         </button>
       </div>
-      <h2>My field is {allData.feild}</h2>
+      <h2>My field is {feild}</h2>
       <button
-        onClick={() => dispatch({ type: "CHANGE_FEILD", newValue: "back end" })}
+        onClick={() => {
+          changeField();
+        }}
       >
         change field
       </button>
       <br />
       <br />
-      <h2>My exprience year is {allData.year}</h2>
-      <button onClick={() => dispatch({ type: "CHANGE_YEAR", newValue: 5 })}>
-        change year
-      </button>
+      <h2>My exprience year is</h2>
+      <button>change year</button>
       <br />
       <br />
-      <button
-        onClick={() =>
-          dispatch({ type: "CHANGE_COUNT", newValue: allData.count + 1 })
-        }
-      >
-        counter is {allData.count}
-      </button>
+      <button>counter is</button>
     </div>
   );
 }
