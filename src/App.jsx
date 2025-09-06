@@ -6,19 +6,16 @@ import { useContext } from "react";
 import DataContext from "./context/DataContext";
 
 function App() {
-  const { feild, changeField } = useContext(DataContext);
+  const { feild, changeField, year, changeYear, count, changeCount, theme, changeTheme } = useContext(DataContext);
 
   return (
-    <div className={`App`}>
+    <div className={`App ${theme}`}>
       <Link to="/Page2">Go to Page 2</Link>
       <br /> <br />
       <button
         style={{ marginBottom: 60 }}
         onClick={() => {
-          // dispatch({
-          //   type: "CHANGE_THEME",
-          //   newValue: allData.theme == "ligth" ? "dark" : "ligth",
-          // });
+        changeTheme(theme == "ligth"? "dark" : "ligth");
         }}
       >
         Toggle Theme
@@ -27,10 +24,7 @@ function App() {
         type="checkbox"
         id="toggle_checkbox"
         onChange={() => {
-          // dispatch({
-          //   type: "CHANGE_THEME",
-          //   newValue: allData.theme == "ligth" ? "dark" : "ligth",
-          // });
+        changeTheme(theme == "ligth"? "dark" : "ligth");
         }}
       />
       <label htmlFor="toggle_checkbox">
@@ -45,15 +39,17 @@ function App() {
         <div id="moon" />
       </label>
       <div className="th">
-        <button className="ligth" style={{ marginRight: 26 }}>
+        <button className="ligth" style={{ marginRight: 26 }} 
+          onClick={() => {changeTheme("ligth");
+        }}>
           Ligth
         </button>
         <button
           className="dark"
           style={{ marginRight: 26 }}
-          onClick={() => {
-            // dispatch({ type: "CHANGE_THEME", newValue: "dark" });
-          }}
+            onClick={() => {
+        changeTheme("dark");
+        }}
         >
           Dark
         </button>
@@ -61,8 +57,8 @@ function App() {
           className="gray"
           style={{ marginRight: 26 }}
           onClick={() => {
-            // dispatch({ type: "CHANGE_THEME", newValue: "gray" });
-          }}
+        changeTheme("gray");
+        }}
         >
           Gray
         </button>
@@ -70,27 +66,21 @@ function App() {
           className="pink"
           style={{ marginRight: 26 }}
           onClick={() => {
-            // dispatch({ type: "CHANGE_THEME", newValue: "pink" });
-          }}
+        changeTheme("pink");
+        }}
         >
           Pink
         </button>
       </div>
       <h2>My field is {feild}</h2>
-      <button
-        onClick={() => {
-          changeField();
-        }}
-      >
-        change field
-      </button>
+      <button onClick={() => {changeField();}}>change field</button>
       <br />
       <br />
-      <h2>My exprience year is</h2>
-      <button>change year</button>
+      <h2>My exprience year is {year}</h2>
+      <button onClick={() => {changeYear();}}>change year</button>
       <br />
       <br />
-      <button>counter is</button>
+      <button onClick={() => {changeCount();}}>counter is {count}</button>
     </div>
   );
 }

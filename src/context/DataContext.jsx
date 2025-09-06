@@ -10,7 +10,7 @@ const reducer = (state, action) => {
     case "CHANGE_YEAR":
       return { ...state, year: action.newValue };
     case "CHANGE_COUNT":
-      return { ...state, count: action.newValue };
+      return { ...state, count: state.count+1 };
     case "CHANGE_THEME":
       return { ...state, theme: action.newValue };
     default:
@@ -26,8 +26,17 @@ const [firstState, dispatch] = useReducer(reducer, initialData);
 const changeField = () => {
 dispatch({ type: "CHANGE_FEILD", newValue: "back end" });
 };
+const changeYear = () => {
+dispatch({ type: "CHANGE_YEAR", newValue: 5 });
+};
+const changeCount = () => {
+dispatch({ type: "CHANGE_COUNT" });
+};
+const changeTheme = (color) => {
+dispatch({ type: "CHANGE_THEME", newValue: color });
+};
 return (
-<DataContext.Provider value={{ ...firstState, changeField}}>
+<DataContext.Provider value={{ ...firstState, changeField, changeYear, changeCount, changeTheme}}>
 {children}
 </DataContext.Provider>
 );
