@@ -5,7 +5,7 @@ import Css from "./pages/css";
 import Javascript from "./pages/javascript";
 function App() {
   return (
-    <div className="App">
+    <div className={`App`}>
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/html" element={<HTML />} />

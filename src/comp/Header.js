@@ -1,5 +1,5 @@
 import React from "react";
-import { Link, NavLink } from "react-router";
+import { Link, NavLink } from "react-router-dom";
 import "./Header.css";
 const Header = () => {
   return (
@@ -8,10 +8,11 @@ const Header = () => {
         <h1>
           <Link to="/">React Course</Link>
         </h1>
+        <button className="th">dark</button>
         <ul className="flex">
           <li className="main-list">
             <NavLink className="main-link" to="/html">
-           HTML
+              HTML
             </NavLink>
             <ul className="sub-ul">
               <li>
