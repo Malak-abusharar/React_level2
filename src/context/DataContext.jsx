@@ -1,7 +1,9 @@
 import { createContext, useReducer } from "react";
 const DataContext= createContext();
 
-const initialData = {theme: "light"};
+const initialData = {
+  theme: "light"
+};
 const reducer = (state, action) => {
   switch (action.type) {
     case "CHANGE_THEME":
