@@ -3,9 +3,13 @@ import Home from "./pages/home";
 import HTML from "./pages/html";
 import Css from "./pages/css";
 import Javascript from "./pages/javascript";
+import {useContext } from "react";
+import DataContext from "./context/DataContext";
+
 function App() {
+  const {theme} = useContext(DataContext);
   return (
-    <div className={`App`}>
+    <div className={`App ${theme}`}>
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/html" element={<HTML />} />

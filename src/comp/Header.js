@@ -1,18 +1,24 @@
 import React from "react";
 import { Link, NavLink } from "react-router-dom";
 import "./Header.css";
+import {useContext } from "react";
+import DataContext from "../context/DataContext";
 const Header = () => {
+  const {theme, changeTheme} = useContext(DataContext);
   return (
     <div className="myheader">
       <header className="hide-when-mobile malak">
         <h1>
           <Link to="/">React Course</Link>
         </h1>
-        <button className="th">dark</button>
+        <button className="th" onClick={() => {
+          changeTheme(theme==="light"? "dark" : "light")
+        }
+        }>{theme}</button>
         <ul className="flex">
           <li className="main-list">
             <NavLink className="main-link" to="/html">
-              HTML
+           HTML
             </NavLink>
             <ul className="sub-ul">
               <li>

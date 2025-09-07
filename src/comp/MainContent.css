@@ -16,3 +16,11 @@ main {
 
   text-align: center;
 }
+/* theme */
+.dark{
+  background-color: black;
+}
+.dark main{
+  background-color: black;
+    color:white
+}
