@@ -2,7 +2,7 @@ import { createContext, useReducer } from "react";
 const DataContext= createContext();
 
 const initialData = {
-  theme: "light"
+  theme: localStorage.getItem("mytheme")?? "ligth"
 };
 const reducer = (state, action) => {
   switch (action.type) {
@@ -18,6 +18,7 @@ const [firstState, dispatch] = useReducer(reducer, initialData);
 
 
 const changeTheme = (newValue) => {
+  localStorage.setItem("mytheme", newValue);
 dispatch({ type: "CHANGE_THEME", newValue: newValue});
 };
 return (
