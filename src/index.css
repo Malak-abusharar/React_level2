@@ -79,3 +79,7 @@ form button{
   color: #00c6c6;
   font-size: 18px;
 }
+form button:active{
+  scale: 0.9;
+  border-radius: 0;
+}
