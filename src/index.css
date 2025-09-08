@@ -44,3 +44,38 @@ h1 {
   padding: 20px;
   font-size: 25px;
 }
+
+/* level2 (sign-in - sign-up) */
+form{
+  display: flex;
+  flex-direction: column;
+}
+input{
+  margin-bottom: 18px;
+  padding: 6px 6px;
+  border: 1px solid #607d8b;
+  border-radius: 5px;
+  color:black;
+  font-size: 16px;
+}
+form button{
+  padding: 8px 12px;
+  background-color: teal;
+  border:5px;
+  font-size: 16px;
+  border: none;
+}
+.account{
+  font-size: 16px;
+  font-weight: 100;
+  margin-top: 12px;
+}
+.light form p{
+  color: black;
+}
+.account a{
+  text-decoration: underline;
+  font-size: 600;
+  color: #00c6c6;
+  font-size: 18px;
+}
