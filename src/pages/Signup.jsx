@@ -3,7 +3,7 @@ import Header from '../comp/Header'
 import Footer from '../comp/Footer'
 import { Link } from "react-router-dom";
 import { Helmet} from 'react-helmet-async';
-import { getAuth, createUserWithEmailAndPassword } from "firebase/auth";
+import { createUserWithEmailAndPassword } from "firebase/auth";
 import {auth} from "../firebase/config"
 const Signup = () => {
   const [email, setemail ] = useState("");

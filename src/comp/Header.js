@@ -3,7 +3,11 @@ import { Link, NavLink } from "react-router-dom";
 import "./Header.css";
 import {useContext } from "react";
 import DataContext from "../context/DataContext";
+import { useAuthState } from 'react-firebase-hooks/auth';
+import {auth} from "../firebase/config"
+import { getAuth, signOut } from "firebase/auth";
 const Header = () => {
+  const [user, loading, error] = useAuthState(auth);
   const {theme, changeTheme} = useContext(DataContext);
   return (
     <div className="myheader">
@@ -16,16 +20,30 @@ const Header = () => {
         }
         }>{theme}</button>
         <ul className="flex">
-            <li className="main-list">
+          {!user &&   <li className="main-list">
             <NavLink className="main-link" to="/Signup">
               Sign up
             </NavLink>
-          </li>
-          <li className="main-list">
+          </li> }
+          {!user &&   <li className="main-list">
             <NavLink className="main-link" to="/Signin">
               Sign in
             </NavLink>
-          </li>
+          </li>}
+        {user &&  <li className="main-list" onClick={() => {
+          signOut(auth).then(() => {
+  // Sign-out successful.
+  console.log("done")
+}).catch((error) => {
+  // An error happened.
+  console.log("error")
+});
+        }
+        }>
+            <NavLink className="main-link">
+              Sign out
+            </NavLink>
+          </li> }
           <li className="main-list">
             <NavLink className="main-link" to="/html">
            HTML
