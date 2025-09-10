@@ -6,11 +6,13 @@ import { Helmet } from "react-helmet-async";
 import { createUserWithEmailAndPassword } from "firebase/auth";
 import { auth } from "../firebase/config";
 import { useNavigate } from "react-router";
+import { getAuth, updateProfile } from "firebase/auth";
 const Signup = () => {
-       let navigate = useNavigate();
+  let navigate = useNavigate();
   const [email, setemail] = useState("");
   const [password, setpassword] = useState("");
-      const [hasError, sethasError] = useState(false);
+  const [userName, setuserName] = useState("");
+  const [hasError, sethasError] = useState(false);
   const [firebaseError, setfirebaseError] = useState("");
 
   return (
@@ -30,15 +32,23 @@ const Signup = () => {
               setemail(eo.target.value);
             }}
             required
-            placeholder="E-mail"
+            placeholder="E-mail:"
             type="email"
+          />
+          <input
+            onChange={(eo) => {
+              setuserName(eo.target.value);
+            }}
+            required
+            placeholder="User Name:"
+            type="text"
           />
           <input
             onChange={(eo) => {
               setpassword(eo.target.value);
             }}
             required
-            placeholder="Password"
+            placeholder="Password:"
             type="password"
           />
           <button
@@ -48,36 +58,48 @@ const Signup = () => {
                 .then((userCredential) => {
                   // Signed up
                   const user = userCredential.user;
-                  // ...
                   console.log("doneeeee");
-                  navigate("/")
+
+                  updateProfile(auth.currentUser, {
+                    displayName: userName,
+                  })
+                    .then(() => {
+                      // Profile updated!
+                      navigate("/");
+                    })
+                    .catch((error) => {
+                      // An error occurred
+                      console.log(error.code);
+                    });
                 })
                 .catch((error) => {
                   const errorCode = error.code;
                   const errorMessage = error.message;
                   // ..
                   console.log(errorMessage);
-                     sethasError(true)
-                    switch (errorCode) {
-                  case "auth/invalid-email":
-                    setfirebaseError("Wrong Email")
-                    break;
-                  case "auth/user-not-found":
-                    setfirebaseError("Wrong Email")
-                    break;
-                  case "auth/missing-password":
-                    setfirebaseError("Missing Password")
-                    break;
+                  sethasError(true);
+                  switch (errorCode) {
+                    case "auth/invalid-email":
+                      setfirebaseError("Wrong Email");
+                      break;
+                    case "auth/user-not-found":
+                      setfirebaseError("Wrong Email");
+                      break;
+                    case "auth/missing-password":
+                      setfirebaseError("Missing Password");
+                      break;
                     case "auth/invalid-credential":
-                      setfirebaseError("Wrong Email or Password")
-                        break;
-                  case "auth/too-many-requests":
-                    setfirebaseError("Too many requests, please try again later")
-                    break;
-                  default:
-                    setfirebaseError("Please check your email & password")
-                    break;
-                }
+                      setfirebaseError("Wrong Email or Password");
+                      break;
+                    case "auth/too-many-requests":
+                      setfirebaseError(
+                        "Too many requests, please try again later"
+                      );
+                      break;
+                    default:
+                      setfirebaseError("Please check your email & password");
+                      break;
+                  }
                 });
             }}
           >
@@ -86,7 +108,7 @@ const Signup = () => {
           <p className="account">
             Already have an account <Link to="/Signin">Sign in</Link>
           </p>
-           {hasError && <p>{firebaseError}</p>}
+          {hasError && <p>{firebaseError}</p>}
         </form>
       </main>
 

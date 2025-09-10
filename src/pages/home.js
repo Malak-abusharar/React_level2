@@ -7,6 +7,7 @@ import { auth } from "../firebase/config";
 import { Link } from "react-router-dom";
 const Home = () => {
     const [user, loading, error] = useAuthState(auth);
+    console.log(user)
   return (
     <div>
     <Header/>
