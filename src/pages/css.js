@@ -3,7 +3,18 @@ import { Helmet} from 'react-helmet-async';
 import Header from '../comp/Header'
 import Footer from '../comp/Footer'
 import MainContent from '../comp/MainContent'
+import { useEffect } from 'react';
+import { useAuthState } from "react-firebase-hooks/auth";
+import { auth } from "../firebase/config";
+import { useNavigate } from "react-router";
 const Css = () => {
+      let navigate = useNavigate();
+    const [user, loading, error] = useAuthState(auth);
+     useEffect(() => {
+  if(!user){
+  navigate("/")
+  }
+    });
   return (
     <div>
       <Helmet>
