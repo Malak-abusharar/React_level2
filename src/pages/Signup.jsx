@@ -7,9 +7,12 @@ import { createUserWithEmailAndPassword } from "firebase/auth";
 import { auth } from "../firebase/config";
 import { useNavigate } from "react-router";
 const Signup = () => {
+       let navigate = useNavigate();
   const [email, setemail] = useState("");
   const [password, setpassword] = useState("");
-     let navigate = useNavigate();
+      const [hasError, sethasError] = useState(false);
+  const [firebaseError, setfirebaseError] = useState("");
+
   return (
     <div>
       <Helmet>
@@ -54,6 +57,27 @@ const Signup = () => {
                   const errorMessage = error.message;
                   // ..
                   console.log(errorMessage);
+                     sethasError(true)
+                    switch (errorCode) {
+                  case "auth/invalid-email":
+                    setfirebaseError("Wrong Email")
+                    break;
+                  case "auth/user-not-found":
+                    setfirebaseError("Wrong Email")
+                    break;
+                  case "auth/missing-password":
+                    setfirebaseError("Missing Password")
+                    break;
+                    case "auth/invalid-credential":
+                      setfirebaseError("Wrong Email or Password")
+                        break;
+                  case "auth/too-many-requests":
+                    setfirebaseError("Too many requests, please try again later")
+                    break;
+                  default:
+                    setfirebaseError("Please check your email & password")
+                    break;
+                }
                 });
             }}
           >
@@ -62,6 +86,7 @@ const Signup = () => {
           <p className="account">
             Already have an account <Link to="/Signin">Sign in</Link>
           </p>
+           {hasError && <p>{firebaseError}</p>}
         </form>
       </main>
 

@@ -3,7 +3,7 @@ import Header from "../comp/Header";
 import Footer from "../comp/Footer";
 import { Link } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
-import { getAuth, signInWithEmailAndPassword } from "firebase/auth";
+import { signInWithEmailAndPassword } from "firebase/auth";
 import { auth } from "../firebase/config";
   import { useNavigate } from "react-router";
 const Signin = () => {
@@ -52,7 +52,26 @@ const Signin = () => {
                   const errorMessage = error.message;
                   console.log(errorMessage);
                    sethasError(true)
-                setfirebaseError(errorCode)
+                switch (errorCode) {
+                  case "auth/invalid-email":
+                    setfirebaseError("Wrong Email")
+                    break;
+                  case "auth/user-not-found":
+                    setfirebaseError("Wrong Email")
+                    break;
+                  case "auth/missing-password":
+                    setfirebaseError("Missing Password")
+                    break;
+                    case "auth/invalid-credential":
+                      setfirebaseError("Wrong Email or Password")
+                        break;
+                  case "auth/too-many-requests":
+                    setfirebaseError("Too many requests, please try again later")
+                    break;
+                  default:
+                    setfirebaseError("Please check your email & password")
+                    break;
+                }
                 });
             }}
           >
@@ -61,7 +80,7 @@ const Signin = () => {
           <p className="account">
             Do not have account <Link to="/Signup">Sign up</Link>
           </p>
-           {hasError && <h2>{firebaseError}</h2>}
+           {hasError && <p>{firebaseError}</p>}
         </form>
       </main>
 
