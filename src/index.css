@@ -73,8 +73,10 @@ form button{
 .light form p{
   color: black;
 }
-.account a{
-  text-decoration: underline;
+.account a, .pls a{
+  /* text-decoration: underline; */
+  border-bottom: 3px solid;
+  /* padding-bottom: 20px; */
   font-size: 600;
   color: #00c6c6;
   font-size: 18px;
@@ -82,4 +84,7 @@ form button{
 form button:active{
   scale: 0.9;
   border-radius: 0;
+}
+.light .pls{
+color: #111;
 }
