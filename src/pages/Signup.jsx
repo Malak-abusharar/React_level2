@@ -5,9 +5,11 @@ import { Link } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import { createUserWithEmailAndPassword } from "firebase/auth";
 import { auth } from "../firebase/config";
+import { useNavigate } from "react-router";
 const Signup = () => {
   const [email, setemail] = useState("");
   const [password, setpassword] = useState("");
+     let navigate = useNavigate();
   return (
     <div>
       <Helmet>
@@ -45,6 +47,7 @@ const Signup = () => {
                   const user = userCredential.user;
                   // ...
                   console.log("doneeeee");
+                  navigate("/")
                 })
                 .catch((error) => {
                   const errorCode = error.code;

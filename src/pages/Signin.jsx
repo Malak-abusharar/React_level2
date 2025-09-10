@@ -5,9 +5,14 @@ import { Link } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import { getAuth, signInWithEmailAndPassword } from "firebase/auth";
 import { auth } from "../firebase/config";
+  import { useNavigate } from "react-router";
 const Signin = () => {
+     let navigate = useNavigate();
   const [email, setemail] = useState("");
   const [password, setpassword] = useState("");
+    const [hasError, sethasError] = useState(false);
+  const [firebaseError, setfirebaseError] = useState("");
+
   return (
     <div>
       <Helmet>
@@ -40,11 +45,14 @@ const Signin = () => {
                   const user = userCredential.user;
                   // ...
                   console.log("doneeee");
+                  navigate("/")
                 })
                 .catch((error) => {
                   const errorCode = error.code;
                   const errorMessage = error.message;
                   console.log(errorMessage);
+                   sethasError(true)
+                setfirebaseError(errorCode)
                 });
             }}
           >
@@ -53,6 +61,7 @@ const Signin = () => {
           <p className="account">
             Do not have account <Link to="/Signup">Sign up</Link>
           </p>
+           {hasError && <h2>{firebaseError}</h2>}
         </form>
       </main>
 
