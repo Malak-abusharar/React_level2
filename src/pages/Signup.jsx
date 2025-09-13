@@ -6,7 +6,9 @@ import { Helmet } from "react-helmet-async";
 import { createUserWithEmailAndPassword } from "firebase/auth";
 import { auth } from "../firebase/config";
 import { useNavigate } from "react-router";
-import { getAuth, updateProfile } from "firebase/auth";
+import { updateProfile , sendEmailVerification} from "firebase/auth";
+import { useAuthState } from 'react-firebase-hooks/auth';
+
 const Signup = () => {
   let navigate = useNavigate();
   const [email, setemail] = useState("");
@@ -14,7 +16,40 @@ const Signup = () => {
   const [userName, setuserName] = useState("");
   const [hasError, sethasError] = useState(false);
   const [firebaseError, setfirebaseError] = useState("");
+const [user, loading, error] = useAuthState(auth);
 
+//loading
+//not sign-in
+//sign-in without email verification
+//sign-in with email verification
+  if (loading) {
+    return (
+      <div>
+        <Header/>
+        <main className="load">
+          <p>Loading.....</p>
+        </main>
+        <Footer/>
+        
+      </div>
+    );
+  }
+  if(user){
+if(!user.emailVerified){
+return(
+    <div>
+        <Header/>
+        <main className="load">
+          <p>We send yoy an email to verify your account</p>
+          <button className="delete">Send again</button>
+        </main>
+        <Footer/>
+        
+      </div>
+)
+}
+}
+if(!user){
   return (
     <div>
       <Helmet>
@@ -59,7 +94,11 @@ const Signup = () => {
                   // Signed up
                   const user = userCredential.user;
                   console.log("doneeeee");
-
+sendEmailVerification(auth.currentUser)
+  .then(() => {
+    // Email verification sent!
+    // ...
+  });
                   updateProfile(auth.currentUser, {
                     displayName: userName,
                   })
@@ -115,6 +154,9 @@ const Signup = () => {
       <Footer />
     </div>
   );
+}
+
+
 };
 
 export default Signup;

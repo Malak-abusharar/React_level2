@@ -5,16 +5,63 @@ import MainContent from '../comp/MainContent'
 import { useAuthState } from "react-firebase-hooks/auth";
 import { auth } from "../firebase/config";
 import { Link } from "react-router-dom";
+import { Helmet} from 'react-helmet-async';
 const Home = () => {
     const [user, loading, error] = useAuthState(auth);
     console.log(user)
-  return (
+    if (loading) {
+    return (
+      <div>
+        <Header/>
+        <main className="load">
+          <p>Loading.....</p>
+        </main>
+        <Footer/>
+        
+      </div>
+    );
+  }
+  if(user){
+if(user.emailVerified){
+  return(
+        <div>
+          <Helmet>
+              <title>Home page</title>
+            </Helmet>
+        <Header/>
+        <main >
+          welcome : {user.displayName} <sapn>🧡</sapn>
+        </main>
+        <Footer/>
+        
+      </div>
+  )
+}
+
+    if(!user.emailVerified){
+return(
+    <div>
+          <Helmet>
+              <title>Home page</title>
+            </Helmet>
+        <Header/>
+        <main >
+          welcome : {user.displayName} <sapn>🧡</sapn>
+          <p className="pro">Please verify your email to continue</p>
+            <button className="delete">Send email</button>
+        </main>
+        <Footer/>
+        
+      </div>
+)
+}
+  }
+  if (!user){
+return (
     <div>
     <Header/>
      {user &&   <MainContent NamePage="HOME" designer="malak"/>}
-
-
-      {!user && (
+    
         <main>
           <p className="pls">
             Please <Link style={{ fontSize: "30px" }} to="/signin">
@@ -22,11 +69,12 @@ const Home = () => {
             </Link> to continue <spsn>🧡</spsn>
           </p>
         </main>
-      )}
 
 <Footer/>
     </div>
   );
+  }
+  
 }
 
 export default Home;
