@@ -13,6 +13,8 @@ const Signin = () => {
   const [password, setpassword] = useState("");
     const [hasError, sethasError] = useState(false);
   const [firebaseError, setfirebaseError] = useState("");
+  const [showSendEmail, setshowSendEmail] = useState(false);
+    const [showform, setshowform] = useState("");
 
   return (
     <div>
@@ -22,12 +24,20 @@ const Signin = () => {
       <Header />
 
       <main>
-        <from className="forget-password">
-          <div className="close">X </div>
+        <form className={`forget-password ${showform}`}>
+          <div onClick={() => {
+            setshowform("")
+          }
+          }
+          className="close">X </div>
 <input required placeholder="Email: " type="email"></input>
-      <button >Reset email</button>
-      <p className="check-email">Please check your email to reset password</p>
-        </from>
+      <button onClick={(eo) => {
+        eo.preventDefault()
+        setshowSendEmail(true)
+      }
+      } >Reset email</button>
+    {showSendEmail && <p className="check-email">Please check your email to reset password</p>}  
+        </form>
 
         <form>
           <input
@@ -88,7 +98,13 @@ const Signin = () => {
           <p className="account">
             Do not have account <Link to="/Signup">Sign up</Link>
           </p>
+          <p onClick={() => {
+            setshowform("show-forget-pass")
+          }
+          }
+          className="forget-pass">reset password</p>
            {hasError && <p>{firebaseError}</p>}
+
         </form>
       </main>
 

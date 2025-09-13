@@ -12,6 +12,10 @@
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
+  /* display: none; */
+  scale: 0;
+  transform: translateY(-100vh) ;
+    transition: 1s;
 }
 .close{
   font-size: 28px;
@@ -31,3 +35,24 @@ transition: 0.3s;
   font-size: 16px;
   margin-top: 25px;
 }
+/* .hide-froget-pass{
+  display: none;
+} */
+ .forget-pass{
+  font-size: 18px;
+  font-weight: bold;
+  cursor: pointer;
+ }
+
+  .forget-pass:hover{
+  font-size: 20px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+ }
+ .show-forget-pass{
+  /* display: bolck; */
+  /* display: flex; */
+  scale: 1;
+transform: translateY(0) ;
+ }
