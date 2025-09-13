@@ -99,7 +99,7 @@ form button:active{
 .light .pro{
   color: #111;
 }
-.delete{
+button{
   background-color: red;
   color: white;
   border: none;

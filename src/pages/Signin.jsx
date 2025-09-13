@@ -5,7 +5,8 @@ import { Link } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import { signInWithEmailAndPassword } from "firebase/auth";
 import { auth } from "../firebase/config";
-  import { useNavigate } from "react-router";
+  import "./signin.css"
+import { useNavigate } from "react-router";
 const Signin = () => {
      let navigate = useNavigate();
   const [email, setemail] = useState("");
@@ -21,6 +22,13 @@ const Signin = () => {
       <Header />
 
       <main>
+        <from className="forget-password">
+          <div className="close">X </div>
+<input required placeholder="Email: " type="email"></input>
+      <button >Reset email</button>
+      <p className="check-email">Please check your email to reset password</p>
+        </from>
+
         <form>
           <input
             onChange={(eo) => {
