@@ -88,3 +88,17 @@ form button:active{
 .light .pls{
   color:#111;
 }
+.profile{
+  display: flex;
+  flex-direction: column;
+}
+.light .pro{
+  color: #111;
+}
+.delete{
+  background-color: red;
+  color: white;
+  border: none;
+  height: 40px;
+  width: 130px;
+}
