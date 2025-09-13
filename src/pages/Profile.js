@@ -14,7 +14,10 @@ const Profile = () => {
     if (!user && !loading) {
       navigate("/");
     }
-  },);
+    if(!user.emailVerified){
+        navigate("/");
+    }
+  });
 
   if (loading) {
     return (
@@ -37,7 +40,8 @@ const Profile = () => {
     );
   }
 
-   if (user){
+if(user){
+  if(user.emailVerified){
 return (
     <div>
       <Helmet>
@@ -56,11 +60,11 @@ return (
       <Footer />
     </div>
   );
+  }
+}
+
    }
 
 
-
-  
-};
 
 export default Profile;

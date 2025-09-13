@@ -6,6 +6,7 @@ import { useAuthState } from "react-firebase-hooks/auth";
 import { auth } from "../firebase/config";
 import { Link } from "react-router-dom";
 import { Helmet} from 'react-helmet-async';
+import { getAuth, sendEmailVerification } from "firebase/auth";
 const Home = () => {
     const [user, loading, error] = useAuthState(auth);
     console.log(user)
@@ -18,6 +19,13 @@ const Home = () => {
         </main>
         <Footer/>
         
+      </div>
+    );
+  }
+   if (error) {
+    return (
+      <div>
+        <p>Error: {error}</p>
       </div>
     );
   }
@@ -48,7 +56,14 @@ return(
         <main >
           welcome : {user.displayName} <sapn>🧡</sapn>
           <p className="pro">Please verify your email to continue</p>
-            <button className="delete">Send email</button>
+            <button onClick={() => {
+              sendEmailVerification(auth.currentUser)
+  .then(() => {
+    // Email verification sent!
+  console.log("Send a user a verification email")
+  });
+            }
+            } className="delete">Send email</button>
         </main>
         <Footer/>
         

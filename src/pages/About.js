@@ -1,7 +1,6 @@
 import React from 'react';
 import Header from '../comp/Header'
 import Footer from '../comp/Footer'
-import MainContent from '../comp/MainContent'
 import { Helmet} from 'react-helmet-async';
 import { useEffect } from 'react';
 import { useNavigate } from "react-router-dom";
@@ -12,11 +11,35 @@ const About = () => {
   const navigate = useNavigate();
   
     useEffect(() => {
-    if (!user) {
+    if (!user && !loading) {
       navigate("/");
     }
-  }, [user]);
-  return (
+    if(!user.emailVerified){
+        navigate("/");
+    }
+  });
+    if (loading) {
+    return (
+      <div>
+        <Header/>
+        <main className="load">
+          <p>Loading.....</p>
+        </main>
+        <Footer/>
+        
+      </div>
+    );
+  }
+   if (error) {
+    return (
+      <div>
+        <p>Error: {error}</p>
+      </div>
+    );
+  }
+if(user){
+  if(user.emailVerified){ 
+     return(
     <div>
       <Helmet>
               <title>html page</title>
@@ -27,7 +50,9 @@ const About = () => {
       </main>}
 <Footer/>
     </div>
-  );
+  );}
+
+}
 }
 
 export default About;
