@@ -3,7 +3,7 @@ import Header from "../comp/Header";
 import Footer from "../comp/Footer";
 import { Link } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
-import { signInWithEmailAndPassword } from "firebase/auth";
+import { signInWithEmailAndPassword, sendPasswordResetEmail  } from "firebase/auth";
 import { auth } from "../firebase/config";
   import "./signin.css"
 import { useNavigate } from "react-router";
@@ -15,6 +15,7 @@ const Signin = () => {
   const [firebaseError, setfirebaseError] = useState("");
   const [showSendEmail, setshowSendEmail] = useState(false);
     const [showform, setshowform] = useState("");
+    const [resetPass, setresetPass] = useState("");
 
   return (
     <div>
@@ -30,12 +31,27 @@ const Signin = () => {
           }
           }
           className="close">X </div>
-<input required placeholder="Email: " type="email"></input>
+<input onChange={(eo) => {
+  setresetPass(eo.target.value)
+}
+}
+required placeholder="Email: " type="email"></input>
       <button onClick={(eo) => {
         eo.preventDefault()
-        setshowSendEmail(true)
+      
+        sendPasswordResetEmail(auth, resetPass)
+  .then(() => {
+    // Password reset email sent!
+      setshowSendEmail(true)
+    console.log("reset password")
+  })
+  .catch((error) => {
+    const errorCode = error.code;
+    const errorMessage = error.message;
+    console.log(errorCode)
+  });
       }
-      } >Reset email</button>
+      } >Reset password</button>
     {showSendEmail && <p className="check-email">Please check your email to reset password</p>}  
         </form>
 
