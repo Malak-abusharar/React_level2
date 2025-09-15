@@ -53,7 +53,7 @@ const Header = () => {
                   });
               }}
             >
-              <NavLink className="main-link">Sign out</NavLink>
+              <NavLink className="main-link" to="/signin">Sign out</NavLink>
             </li>
           )}
 

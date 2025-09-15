@@ -45,9 +45,11 @@ if(user){
               <title>html page</title>
             </Helmet>
 <Header/>
-       {user &&   <main>
-      welcome : {user.displayName}
-      </main>}
+          <main>
+    <main >
+          welcome : {user.displayName} <span>🧡</span>
+        </main>
+      </main>
 <Footer/>
     </div>
   );}

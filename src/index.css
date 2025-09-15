@@ -61,9 +61,13 @@ input{
 form button{
   padding: 8px 12px;
   background-color: teal;
-  border:5px;
   font-size: 16px;
   border: none;
+  width: 200px;
+  margin: 10px auto;
+  cursor: pointer;
+  border-radius: 5px;
+  transition: all 0.3s ease;
 }
 .account{
   font-size: 16px;
@@ -99,7 +103,7 @@ form button:active{
 .light .pro{
   color: #111;
 }
-button{
+.delete{
   background-color: red;
   color: white;
   border: none;

@@ -38,7 +38,7 @@ if(user.emailVerified){
             </Helmet>
         <Header/>
         <main >
-          welcome : {user.displayName} <sapn>🧡</sapn>
+          welcome : {user.displayName} <span>🧡</span>
         </main>
         <Footer/>
         
@@ -54,7 +54,7 @@ return(
             </Helmet>
         <Header/>
         <main >
-          welcome : {user.displayName} <sapn>🧡</sapn>
+          welcome : {user.displayName} <span>🧡</span>
           <p className="pro">Please verify your email to continue</p>
             <button onClick={() => {
               sendEmailVerification(auth.currentUser)
@@ -81,7 +81,7 @@ return (
           <p className="pls">
             Please <Link style={{ fontSize: "30px" }} to="/signin">
                sign in 
-            </Link> to continue <spsn>🧡</spsn>
+            </Link> to continue <span>🧡</span>
           </p>
         </main>
 
