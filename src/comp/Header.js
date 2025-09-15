@@ -5,10 +5,11 @@ import { useContext } from "react";
 import DataContext from "../context/DataContext";
 import { useAuthState } from "react-firebase-hooks/auth";
 import { auth } from "../firebase/config";
-import { getAuth, signOut } from "firebase/auth";
+import { signOut } from "firebase/auth";
 const Header = () => {
-  const [user, loading, error] = useAuthState(auth);
+  const [user] = useAuthState(auth);
   const { theme, changeTheme } = useContext(DataContext);
+
   return (
     <div className="myheader">
       <header className="hide-when-mobile malak">
@@ -53,7 +54,9 @@ const Header = () => {
                   });
               }}
             >
-              <NavLink className="main-link" to="/signin">Sign out</NavLink>
+              <NavLink className="main-link" to="/signin">
+                Sign out
+              </NavLink>
             </li>
           )}
 
@@ -64,7 +67,7 @@ const Header = () => {
               </NavLink>
             </li>
           )}
-        
+
           {user && (
             <li className="main-list">
               <NavLink className="main-link" to="/profile">
