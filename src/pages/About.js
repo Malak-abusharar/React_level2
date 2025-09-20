@@ -46,7 +46,7 @@ const About = () => {
           <Header />
           <main>
             <main>
-              welcome : {user.displayName} <span>🧡</span>
+            <p>welcome : {user.displayName} <span>🧡</span></p>  
             </main>
           </main>
           <Footer />

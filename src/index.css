@@ -92,6 +92,9 @@ form button:active{
 .light .pls{
   color:#111;
 }
+.light p{
+    color:#111;
+}
 .profile{
   display: flex;
   flex-direction: column;
@@ -120,4 +123,32 @@ scale: 0.9;
 
 .light .load{
 color: #111;
+}
+
+/* ==================
+    2. main & footer
+===================== */
+main {
+  color: #1b1b1b;
+
+  height: calc(100vh - 128.64px);
+
+  font-size: 30px;
+  font-weight: bold;
+  line-height: 50px;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+
+  text-align: center;
+}
+/* theme */
+.dark{
+  background-color: black;
+}
+.dark main{
+  background-color: black;
+    color:white
 }
